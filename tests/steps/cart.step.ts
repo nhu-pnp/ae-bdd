@@ -76,3 +76,32 @@ Then(
     await new CartPage(page).expectTotalIsQuantityTImesPrice(productName, quantity);
   },
 );
+
+// TC-191: xoa san pham khoi gio; khong tao account -> khong dung accountsToDelete
+
+Given('cart contains {string} and {string}', async ({ page }, first: string, second: string) => {
+  const products = new ProductsPage(page);
+  const modal = new CartModal(page);
+  await products.open();
+  for (const productName of [first, second]) {
+    await products.addToCartByName(productName);
+    await modal.expectShown();
+    await modal.continueShopping();
+  }
+});
+
+Given('user is on the Cart page', async ({ page }) => {
+  await new CartPage(page).open();
+});
+
+When('user clicks the X button of {string}', async ({ page }, productName: string) => {
+  await new CartPage(page).removeProduct(productName);
+});
+
+Then('{string} is removed from the cart', async ({ page }, productName: string) => {
+  await new CartPage(page).expectProductNotInCart(productName);
+});
+
+Then('{string} is still in the cart', async ({ page }, productName: string) => {
+  await new CartPage(page).expectProductInCart(productName);
+});

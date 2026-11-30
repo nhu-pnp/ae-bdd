@@ -57,4 +57,25 @@ export class CartPage {
     const total = parsePrice(await row.locator('.cart_total').innerText());
     expect(total).toBe(price * quantity);
   }
+
+  async open() {
+    await this.page.goto('/view_cart');
+    await this.expectOpened();
+  }
+
+  deleteButtonOf(productName: string): Locator {
+    return this.rowByProduct(productName).locator('.cart_quantity_delete');
+  }
+
+  async removeProduct(productName: string) {
+    await this.deleteButtonOf(productName).click();
+  }
+
+  async expectProductInCart(productName: string) {
+    await expect(this.rowByProduct(productName)).toHaveCount(1);
+  }
+
+  async expectProductNotInCart(productName: string) {
+    await expect(this.rowByProduct(productName)).toHaveCount(0);
+  }
 }
