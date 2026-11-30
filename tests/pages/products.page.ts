@@ -64,4 +64,9 @@ export class ProductsPage {
     });
     await card.getByRole('link', { name: 'View Product' }).click();
   }
+  async addToCartByName(productName: string) {
+    const card = this.productCard.filter({ hasText: productName });
+    await expect(card).toHaveCount(1);
+    await card.locator('.productinfo').getByText('Add to cart').click();
+  }
 }
