@@ -40,3 +40,17 @@ Then('the login error {string} is displayed', async ({ page }, message: string) 
 Then('user is not logged in', async ({ page }) => {
   await new Header(page).expectLoggedOut();
 });
+
+// TC-198: tao account qua API roi dang nhap qua UI; push vao accountsToDelete ngay khi tao
+Given('a registered user is logged in', async ({ page, request }) => {
+  const user = createUser();
+  world.user = user;
+  world.accountsToDelete.push(user);
+  await createAccountViaApi(request, user);
+
+  const loginPage = new SignupLoginPage(page);
+  await loginPage.open();
+  await loginPage.fillLogin(user.email, user.password);
+  await loginPage.clickLogin();
+  await new Header(page).expectLoggedInAs(user.name);
+});
