@@ -105,3 +105,13 @@ Then('{string} is removed from the cart', async ({ page }, productName: string) 
 Then('{string} is still in the cart', async ({ page }, productName: string) => {
   await new CartPage(page).expectProductInCart(productName);
 });
+
+// TC-198: them 1 san pham vao gio; account (neu co) da duoc tao o buoc login
+Given('cart contains {string}', async ({ page }, productName: string) => {
+  const products = new ProductsPage(page);
+  const modal = new CartModal(page);
+  await products.open();
+  await products.addToCartByName(productName);
+  await modal.expectShown();
+  await modal.continueShopping();
+});

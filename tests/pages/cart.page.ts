@@ -11,11 +11,13 @@ export class CartPage {
   readonly page: Page;
   readonly cartTable: Locator;
   readonly cartRows: Locator;
+  readonly proceedToCheckoutButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
     this.cartTable = page.locator('#cart_info_table');
-    this.cartRows = this.cartTable.locator('tbody tr');
+    this.cartRows = this.cartTable.locator('tbody tr'); // Phan tu <a> khong co href nen khong co role "link" -> getByText (text duy nhat tren trang)
+    this.proceedToCheckoutButton = page.getByText('Proceed To Checkout', { exact: true });
   }
 
   async expectOpened() {
@@ -77,5 +79,8 @@ export class CartPage {
 
   async expectProductNotInCart(productName: string) {
     await expect(this.rowByProduct(productName)).toHaveCount(0);
+  }
+  async proceedToCheckout() {
+    await this.proceedToCheckoutButton.click();
   }
 }
