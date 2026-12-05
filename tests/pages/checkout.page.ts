@@ -1,4 +1,5 @@
 import { expect, Locator, Page } from '@playwright/test';
+import { AddressBox } from './components/address-box.component';
 
 export class CheckoutPage {
   readonly page: Page;
@@ -8,6 +9,9 @@ export class CheckoutPage {
   readonly reviewOrderTable: Locator;
   readonly commentInput: Locator;
   readonly placeOrderLink: Locator;
+  readonly billingAddress: Locator;
+  readonly deliveryAddressBox: AddressBox;
+  readonly billingAddressBox: AddressBox;
 
   constructor(page: Page) {
     this.page = page;
@@ -15,6 +19,10 @@ export class CheckoutPage {
     this.reviewOrderHeading = page.getByRole('heading', { name: 'Review Your Order' });
     // CSS id: khoi dia chi giao hang khong co role/label/test id
     this.deliveryAddress = page.locator('#address_delivery');
+    // CSS id: khoi dia chi hoa don khong co role/label/test id
+    this.billingAddress = page.locator('#address_invoice');
+    this.deliveryAddressBox = new AddressBox(this.deliveryAddress, 'Your delivery address');
+    this.billingAddressBox = new AddressBox(this.billingAddress, 'Your billing address');
     // CSS id: bang review don hang khong co role/label/test id
     this.reviewOrderTable = page.locator('#cart_info');
     // CSS name: textarea comment khong co label/placeholder/test id

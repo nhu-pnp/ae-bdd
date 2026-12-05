@@ -1,4 +1,4 @@
-import { expect } from '@playwright/test';
+import { APIRequestContext, expect, Page } from '@playwright/test';
 import { createUser } from '../data/user';
 import { Header } from '../pages/components/header.components';
 import { SignupLoginPage } from '../pages/signup-login.page';
@@ -42,7 +42,9 @@ Then('user is not logged in', async ({ page }) => {
 });
 
 // TC-198: tao account qua API roi dang nhap qua UI; push vao accountsToDelete ngay khi tao
-Given('a registered user is logged in', async ({ page, request }) => {
+// TC-198, TC-202: tao account qua API (co day du dia chi tu createUser) roi dang nhap qua UI;
+// push vao accountsToDelete ngay khi tao
+async function registerAndLogin(page: Page, request: APIRequestContext) {
   const user = createUser();
   world.user = user;
   world.accountsToDelete.push(user);
@@ -53,4 +55,12 @@ Given('a registered user is logged in', async ({ page, request }) => {
   await loginPage.fillLogin(user.email, user.password);
   await loginPage.clickLogin();
   await new Header(page).expectLoggedInAs(user.name);
+}
+
+Given('a registered user is logged in', async ({ page, request }) => {
+  await registerAndLogin(page, request);
+});
+
+Given('a registered user with a known address is logged in', async ({ page, request }) => {
+  await registerAndLogin(page, request);
 });

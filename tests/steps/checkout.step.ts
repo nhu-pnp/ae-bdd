@@ -4,6 +4,7 @@ import { CartPage } from '../pages/cart.page';
 import { CheckoutPage } from '../pages/checkout.page';
 import { OrderPlacedPage } from '../pages/order-placed.page';
 import { PaymentPage } from '../pages/payment.page';
+import { currentUser } from '../support/world';
 
 // TC-198: dat hang; account tao o "a registered user is logged in" (login.steps.ts) da nam trong accountsToDelete
 const ORDER_COMMENT = 'Please deliver during office hours';
@@ -45,4 +46,15 @@ Then('{string} and the order success message are displayed', async ({ page }, ti
   const orderPlaced = new OrderPlacedPage(page);
   await orderPlaced.expectOpened();
   await orderPlaced.expectOrderPlaced(title);
+});
+// TC-202: so dia chi o trang Checkout voi user da tao o buoc login (world.user)
+Then(
+  'Your delivery address shows the name, company, address, city, state, zipcode, country and mobile number used at registration',
+  async ({ page }) => {
+    await new CheckoutPage(page).deliveryAddressBox.expectShowsUser(currentUser());
+  },
+);
+
+Then('Your billing address shows the same information', async ({ page }) => {
+  await new CheckoutPage(page).billingAddressBox.expectShowsUser(currentUser());
 });
