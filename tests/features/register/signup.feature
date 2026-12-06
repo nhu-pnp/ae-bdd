@@ -6,7 +6,6 @@ Feature: Register account
   Scenario: Verify User signup successfully
     Given user is on the signup and login page
     When user enters a valid name and a new email in the signup form
-    And user clicks the Signup button
     Then the account information form is displayed
     And the email is prefilled from signup and disabled
     And the name is prefilled from signup and editable
