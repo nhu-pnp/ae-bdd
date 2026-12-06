@@ -6,6 +6,8 @@ Automated regression suite for the [Automation Exercise](https://automationexerc
 
 Each scenario is traced to a manual test case in **Squash TM**, so every automated test maps back to a documented test case with matching steps.
 
+ss
+
 ## Tech stack
 
 | Area            | Tools                                                             |
